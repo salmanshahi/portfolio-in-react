@@ -7,7 +7,8 @@ import App from "./App.jsx";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Skills from "./Pages/Skills";
-
+import Projects from "./Pages/Projects.jsx";
+import Contact from "./Pages/Contact.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
@@ -16,6 +17,8 @@ createRoot(document.getElementById("root")).render(
           <Route path="" element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="skills" element={<Skills />} />
+          <Route path="projects" element={<Projects />} />
+          <Route path="contact" element={<Contact />} />
         </Route>
       </Routes>
     </BrowserRouter>
