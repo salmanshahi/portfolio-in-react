@@ -1,33 +1,52 @@
+import { motion } from "motion/react";
 import apexImage from "../images/Screenshot 2026-12-14 095801.png";
 import emotionApp from "../images/emotion.jpeg";
 import pos from "../images/pos.jpeg";
 function Projects() {
   return (
-    <div className="text-white flex flex-col text-center gap-3">
+    <motion.div
+      id="projects"
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.6 }}
+      className="text-white flex flex-col text-center gap-3"
+    >
       <h1 className="text-3xl ">My Projects</h1>
       <span className="text-purple-600">Some things I've built</span>
-      <div className=" text-[#A855F7] gap-6 grid grid-cols-3 rounded-lg mr-10 ml-10 overflow-hidden">
-        <div className="bg-[#09090F] rounded-2xl border border-purple-400 hover:shadow hover:shadow-purple-800 overflow-hidden">
-          <img
+      <div className=" text-[#A855F7] gap-2 grid grid-cols-3 rounded-lg mr-10 ml-10  overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.3, duration: 0.8 }}
+          className="bg-[#09090F] rounded-2xl  border-[#38BDF8] border hover:shadow hover:shadow-purple-800 overflow-hidden w-[320px] h-85"
+        >
+          <motion.img
+            whileHover={{ scale: 0.8 }}
+            whileTap={{ scale: 1.0 }}
+            transition={{ duration: 0.8 }}
             src={apexImage}
             alt="ApexMotors"
-            className="w-full max-h-full object-cover rounded-2xl hover:scale-102 transition-all duration-300"
+            className="w-full h-40 object-cover rounded-2xl cursor-pointer"
           />
           <span>Apex Motors</span>
-          <p className="text-white mb-4 text-sm">
+          <p className="text-white mb-4 text-xs text-justify leading-relaxed px-4">
             APEX MOTORS is a modern car marketplace website built with React. It
             allows users to explore different cars, browse brands, and search
-            vehicles based on their preferences. Features a sleek dark UI,
-            smooth animations, and a responsive design for a better user
-            experience.
+            vehicles based on their preferences.
           </p>
-          <div className="flex justify-center gap-10 mt-9">
-            <button className="bg-purple-600 text-white p-1.5 rounded-3xl cursor-pointer hover:scale-105 transition-all duration-300 ">
-              <span className="flex gap-2">
+          <div className=" flex justify-center gap-6">
+            <motion.a
+              whileHover={{ rotate: 360, scale: 1.1 }}
+              whileTap={{ scale: 1.5 }}
+              transition={{ duration: 0.8 }}
+              className="underline text-white  rounded-3xl cursor-pointer "
+              href="https://github.com/salmanshahi"
+            >
+              <span className="flex gap-2 text-xs w-20">
                 <svg
                   viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
+                  width="15"
+                  height="15"
                   fill="currentColor"
                   className="mt-0.5"
                 >
@@ -35,49 +54,41 @@ function Projects() {
                 </svg>
                 GitHub
               </span>
-            </button>
-            <button className="text-white bg-transparent  cursor-pointer border border-purple-500 rounded-3xl p-1.5 hover:bg-purple-500 transition-all duration-300 hover:scale-105 ">
-              <span className="flex gap-2">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="mt-0.5"
-                >
-                  <path d="M14 3h7v7" />
-                  <path d="M10 14 21 3" />
-                  <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
-                </svg>
-                Live Demo
-              </span>
-            </button>
+            </motion.a>
           </div>
-        </div>
-        <div className="bg-[#09090F] border border-purple-400 hover:shadow hover:shadow-purple-800 rounded-2xl overflow-hidden">
-          <img
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: -40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 1.0 }}
+          className="bg-[#09090F] border border-purple-400 hover:shadow hover:shadow-purple-800 rounded-2xl overflow-hidden w-[320px] h-85"
+        >
+          <motion.img
+            whileHover={{ scale: 0.9 }}
+            whileTap={{ scale: 1.0 }}
+            transition={{ duration: 0.7 }}
             src={emotionApp}
             alt="EmotionApp"
-            className="w-full max-h-full object-cover rounded-2xl hover:scale-102 transition-all duration-300"
+            className="w-full h-40 object-cover rounded-2xl cursor-pointer"
           />
           <span>Emotion Detection App</span>
-          <p className="text-white mb-4 text-sm mr-1 ml-1">
+          <p className="text-white mb-4 text-xs text-justify leading-relaxed px-4">
             An AI-powered Emotion Detection App built with React that analyzes
-            facial expressions to identify human emotions. It detects moods like
-            happiness, sadness, anger, and surprise while providing real-time
-            emotion insights through an interactive and user-friendly interface.
+            facial expressions to identify human emotions.
           </p>
-          <div className="flex justify-center gap-10">
-            <button className="bg-purple-600 text-white p-1.5 rounded-3xl cursor-pointer hover:scale-105 transition-all duration-300">
-              <span className="flex gap-2">
+          <div className="flex justify-center gap-6">
+            <motion.a
+              whileHover={{ rotate: 320, scale: 0.6 }}
+              whileTap={{ rotate: 0, scale: 1.1 }}
+              transition={{ deplay: 0.6, duration: 0.8 }}
+              className=" underline text-white rounded-3xl cursor-pointer "
+              href="https://github.com/salmanshahi"
+            >
+              <span className="flex gap-2 text-xs mt-4">
                 <svg
                   viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
+                  width="15"
+                  height="15"
                   fill="currentColor"
                   className="mt-0.5"
                 >
@@ -85,50 +96,41 @@ function Projects() {
                 </svg>
                 GitHub
               </span>
-            </button>
-            <button className="text-white bg-transparent  cursor-pointer border border-purple-500 rounded-3xl p-1.5 hover:bg-purple-500 transition-all duration-300 hover:scale-105 ">
-              <span className="flex gap-2">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="mt-0.5"
-                >
-                  <path d="M14 3h7v7" />
-                  <path d="M10 14 21 3" />
-                  <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
-                </svg>
-                Live Demo
-              </span>
-            </button>
+            </motion.a>
           </div>
-        </div>
-        <div className="bg-[#09090F] border border-purple-400 hover:shadow hover:shadow-purple-800 rounded-2xl overflow-hidden">
-          <img
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.7, duration: 0.6 }}
+          className="bg-[#09090F] border border-purple-400 hover:shadow hover:shadow-purple-800 rounded-2xl overflow-hidden w-[320px] h-85"
+        >
+          <motion.img
+            whileHover={{ scale: 0.9 }}
+            whileTap={{ scale: 1.0 }}
+            transition={{ duration: 0.8 }}
             src={pos}
             alt="POS System"
-            className="w-full max-h-full object-cover rounded-2xl hover:scale-102 transition-all duration-300"
+            className="w-full h-40 object-cover rounded-2xl cursor-pointer"
           />
           <span>POS System</span>
-          <p className="text-white mb-4 text-sm mr-1 ml-1">
-            A modern Point of Sale (POS) system designed for cafes and
-            restaurants. It helps manage orders, track inventory, handle
-            payments, and monitor sales through an intuitive dashboard. Features
-            a clean interface and an efficient workflow to simplify daily
-            business operations.
+          <p className="text-white mb-4 text-xs text-justify leading-relaxed px-4">
+            A modern Point of Sale to manage orders, track inventory, handle
+            payments, and monitor sales through an intuitive dashboard.
           </p>
           <div className="flex justify-center gap-10">
-            <button className="bg-purple-600 text-white p-1.5 rounded-3xl cursor-pointer hover:scale-105 transition-all duration-300 mb-3 ">
-              <span className="flex gap-2">
+            <motion.a
+              whileHover={{ rotate: 360, scale: 0.8 }}
+              whileTap={{ rotate: 0, scale: 1.1 }}
+              transition={{ delay: 0.6, duration: 0.8 }}
+              className="underline  text-white rounded-3xl cursor-pointer"
+              href="https://github.com/salmanshahi"
+            >
+              <span className="flex gap-2 text-xs mt-4">
                 <svg
                   viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
+                  width="15"
+                  height="15"
                   fill="currentColor"
                   className="mt-0.5"
                 >
@@ -136,31 +138,11 @@ function Projects() {
                 </svg>
                 GitHub
               </span>
-            </button>
-            <button className="text-white bg-transparent  cursor-pointer border border-purple-500 rounded-3xl p-1.5 hover:bg-purple-500 transition-all duration-300 hover:scale-105 mb-3">
-              <span className="flex gap-2">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="mt-0.5"
-                >
-                  <path d="M14 3h7v7" />
-                  <path d="M10 14 21 3" />
-                  <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
-                </svg>
-                Live Demo
-              </span>
-            </button>
+            </motion.a>
           </div>
-        </div>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

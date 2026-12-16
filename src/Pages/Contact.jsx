@@ -11,6 +11,7 @@ function Contact() {
       <div className="flex items-center gap-4">
         <hr className="w-20 border-purple-500 mt-2" />
         <motion.div
+          id="contact"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -86,7 +87,7 @@ function Contact() {
                   type="email"
                   placeholder="Email"
                   id="Email"
-                  className="text-sm w-full border border-purple-600 outline-none rounded-full p-2"
+                  className="text-sm w-full border border-purple-600 outline-none rounded-full p-2 "
                 />
               </label>
               <label htmlFor="Subject">
