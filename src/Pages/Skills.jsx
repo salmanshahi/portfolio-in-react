@@ -1,10 +1,9 @@
 import { motion } from "motion/react";
-function Skills() {
+function Skills({ mySkills }) {
   return (
-    <div>
+    <div ref={mySkills}>
       <div className="text-white flex flex-col items-center gap-3 mt-10 bg-[#0B172A] ">
         <motion.h1
-          id="skills"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}

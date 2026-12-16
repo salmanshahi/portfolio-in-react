@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
 
-function Header() {
+function Header({ homeRef, aboutRef, mySkills, projectRef, contactRef }) {
   return (
-    <div className="flex justify-between py-4">
+    <div className="flex justify-between py-4 ">
       <div className="flex gap-2 mt-2 ml-10">
         <motion.img
           initial={{ opacity: 0, x: -20 }}
@@ -27,50 +27,60 @@ function Header() {
 
       <div className="mt-4">
         <nav className="flex gap-8 mr-10 text-[#A1A1AA] text-md font-medium cursor-pointer">
-          <motion.a
-            href="home"
+          <button
+            onClick={() =>
+              homeRef.current?.scrollIntoView({ behavior: "smooth" })
+            }
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.3 }}
           >
             Home
-          </motion.a>
+          </button>
 
-          <motion.a
-            href="#about"
+          <button
+            onClick={() =>
+              aboutRef.current?.scrollIntoView({ behavior: "smooth" })
+            }
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.3 }}
           >
             About
-          </motion.a>
+          </button>
 
-          <motion.a
-            href="#skills"
+          <button
+            onClick={() =>
+              mySkills.current?.scrollIntoView({ behavior: "smooth" })
+            }
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.3 }}
           >
             Skills
-          </motion.a>
+          </button>
 
-          <motion.a
-            href="#projects"
+          <button
+            onClick={() =>
+              projectRef.current?.scrollIntoView({ behavior: "smooth" })
+            }
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.3 }}
           >
             Projects
-          </motion.a>
+          </button>
 
-          <motion.a
-            href="#contact"
+          <button
+            onClick={() =>
+              contactRef.current?.scrollIntoView({ behavior: "smooth" })
+            }
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.3 }}
           >
             Contact
-          </motion.a>
+          </button>
         </nav>
       </div>
     </div>

@@ -2,14 +2,14 @@ import { motion } from "motion/react";
 import apexImage from "../images/Screenshot 2026-12-14 095801.png";
 import emotionApp from "../images/emotion.jpeg";
 import pos from "../images/pos.jpeg";
-function Projects() {
+function Projects({ projectRef }) {
   return (
     <motion.div
-      id="projects"
+      ref={projectRef}
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.6 }}
-      className="text-white flex flex-col text-center gap-3"
+      className="text-white flex flex-col text-center gap-8 mt-4"
     >
       <h1 className="text-3xl ">My Projects</h1>
       <span className="text-purple-600">Some things I've built</span>

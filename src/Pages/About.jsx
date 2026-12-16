@@ -1,9 +1,9 @@
 import { motion } from "motion/react";
 
-function About() {
+function About({ aboutRef }) {
   return (
     <motion.div
-      id="about"
+      ref={aboutRef}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
@@ -27,7 +27,7 @@ function About() {
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-bold ">About Me</h1>
         <span className="text-purple-600">Get to know me better</span>
-        <p className="text-md text-gray-400 w-120">
+        <p className="text-md text-gray-400 w-120 px-4 text-justify leading-relaxed">
           I'm a passionate Flutter & Full Stack Developer who loves turning
           ideas into real-world digital experiences. I enjoy building modern,
           responsive, and user-friendly web and mobile applications using

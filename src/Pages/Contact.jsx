@@ -1,17 +1,17 @@
 import { motion } from "motion/react";
-function Contact() {
+function Contact({ contactRef }) {
   return (
     <motion.div
+      ref={contactRef}
       initial={{ opacity: 1, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
-      className="flex flex-col items-center gap-4"
+      className="flex flex-col items-center gap-4 mb-8"
     >
       <div className="flex items-center gap-4">
         <hr className="w-20 border-purple-500 mt-2" />
         <motion.div
-          id="contact"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}

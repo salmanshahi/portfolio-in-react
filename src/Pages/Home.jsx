@@ -1,19 +1,19 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 
-function Home() {
+function Home({ homeRef }) {
   const [state, setState] = useState(5);
   const addprojects = () => {
     setState(state + 1);
   };
   return (
     <motion.div
-      id="home"
       initial={{ opacity: 0, y: -30 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
       className="mt-10 ml-10"
+      ref={homeRef}
     >
       <div className="flex justify-around">
         <motion.div
