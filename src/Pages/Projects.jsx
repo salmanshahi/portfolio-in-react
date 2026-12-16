@@ -1,48 +1,33 @@
-import { motion } from "motion/react";
 import apexImage from "../images/Screenshot 2026-12-14 095801.png";
 import emotionApp from "../images/emotion.jpeg";
 import pos from "../images/pos.jpeg";
 function Projects({ projectRef }) {
   return (
-    <motion.div
+    <div
       ref={projectRef}
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6 }}
       className="text-white flex flex-col text-center gap-8 mt-4"
     >
       <h1 className="text-3xl ">My Projects</h1>
       <span className="text-purple-600">Some things I've built</span>
-      <div className=" text-[#A855F7] gap-2 grid grid-cols-3 rounded-lg mr-10 ml-10  overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          className="bg-[#09090F] rounded-2xl  border-[#38BDF8] border hover:shadow hover:shadow-purple-800 overflow-hidden w-[320px] h-85"
-        >
-          <motion.img
-            whileHover={{ scale: 0.8 }}
-            whileTap={{ scale: 1.0 }}
-            transition={{ duration: 0.8 }}
+      <div className="text-[#A855F7] grid grid-cols-3 gap-10 max-w-5xl mx-auto rounded-lg ">
+        <div className="bg-[#09090F] rounded-2xl  border-[gray]   overflow-hidden w-[320px] h-88 border-4 ">
+          <img
             src={apexImage}
             alt="ApexMotors"
             className="w-full h-40 object-cover rounded-2xl cursor-pointer"
           />
-          <span>Apex Motors</span>
+          <span className="text-gray-500">Apex Motors</span>
           <p className="text-white mb-4 text-xs text-justify leading-relaxed px-4">
             APEX MOTORS is a modern car marketplace website built with React. It
             allows users to explore different cars, browse brands, and search
             vehicles based on their preferences.
           </p>
-          <div className=" flex justify-center gap-6">
-            <motion.a
-              whileHover={{ rotate: 360, scale: 1.1 }}
-              whileTap={{ scale: 1.5 }}
-              transition={{ duration: 0.8 }}
+          <div className=" flex justify-center gap-6 mb-10">
+            <a
               className="underline text-white  rounded-3xl cursor-pointer "
               href="https://github.com/salmanshahi"
             >
-              <span className="flex gap-2 text-xs w-20">
+              <span className="flex gap-2 text-xs w-20 mb-10">
                 <svg
                   viewBox="0 0 24 24"
                   width="15"
@@ -54,34 +39,24 @@ function Projects({ projectRef }) {
                 </svg>
                 GitHub
               </span>
-            </motion.a>
+            </a>
           </div>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: -40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 1.0 }}
-          className="bg-[#09090F] border border-purple-400 hover:shadow hover:shadow-purple-800 rounded-2xl overflow-hidden w-[320px] h-85"
-        >
-          <motion.img
-            whileHover={{ scale: 0.9 }}
-            whileTap={{ scale: 1.0 }}
-            transition={{ duration: 0.7 }}
+        </div>
+        <div className="bg-[#09090F]  border-gray-400 border-4 rounded-2xl overflow-hidden w-[320px] h-88">
+          <img
             src={emotionApp}
             alt="EmotionApp"
             className="w-full h-40 object-cover rounded-2xl cursor-pointer"
           />
-          <span>Emotion Detection App</span>
+          <span className="text-gray-500">Emotion Detection App</span>
           <p className="text-white mb-4 text-xs text-justify leading-relaxed px-4">
             An AI-powered Emotion Detection App built with React that analyzes
-            facial expressions to identify human emotions.
+            facial expressions to identify human emotions. It provides real-time
+            emotion recognition .
           </p>
           <div className="flex justify-center gap-6">
-            <motion.a
-              whileHover={{ rotate: 320, scale: 0.6 }}
-              whileTap={{ rotate: 0, scale: 1.1 }}
-              transition={{ deplay: 0.6, duration: 0.8 }}
-              className=" underline text-white rounded-3xl cursor-pointer "
+            <a
+              className=" underline  text-white rounded-3xl cursor-pointer "
               href="https://github.com/salmanshahi"
             >
               <span className="flex gap-2 text-xs mt-4">
@@ -96,37 +71,27 @@ function Projects({ projectRef }) {
                 </svg>
                 GitHub
               </span>
-            </motion.a>
+            </a>
           </div>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.7, duration: 0.6 }}
-          className="bg-[#09090F] border border-purple-400 hover:shadow hover:shadow-purple-800 rounded-2xl overflow-hidden w-[320px] h-85"
-        >
-          <motion.img
-            whileHover={{ scale: 0.9 }}
-            whileTap={{ scale: 1.0 }}
-            transition={{ duration: 0.8 }}
+        </div>
+        <div className="bg-[#09090F]  border-gray-400 border-4 rounded-2xl overflow-hidden w-[320px] h-88">
+          <img
             src={pos}
             alt="POS System"
             className="w-full h-40 object-cover rounded-2xl cursor-pointer"
           />
-          <span>POS System</span>
+          <span className="text-gray-500">POS System</span>
           <p className="text-white mb-4 text-xs text-justify leading-relaxed px-4">
             A modern Point of Sale to manage orders, track inventory, handle
-            payments, and monitor sales through an intuitive dashboard.
+            payments, and monitor sales through an intuitive dashboard.It
+            streamlines daily business operations
           </p>
-          <div className="flex justify-center gap-10">
-            <motion.a
-              whileHover={{ rotate: 360, scale: 0.8 }}
-              whileTap={{ rotate: 0, scale: 1.1 }}
-              transition={{ delay: 0.6, duration: 0.8 }}
+          <div className="flex justify-center gap-8">
+            <a
               className="underline  text-white rounded-3xl cursor-pointer"
               href="https://github.com/salmanshahi"
             >
-              <span className="flex gap-2 text-xs mt-4">
+              <span className="flex gap-2 text-xs ">
                 <svg
                   viewBox="0 0 24 24"
                   width="15"
@@ -138,11 +103,11 @@ function Projects({ projectRef }) {
                 </svg>
                 GitHub
               </span>
-            </motion.a>
+            </a>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 

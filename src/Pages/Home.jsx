@@ -1,6 +1,5 @@
-import { useState } from "react";
-
-function Home({ homeRef }) {
+import Cv from "../assets/salman_shahid_resume.pdf";
+function Home({ homeRef, projectRef, contactRef }) {
   return (
     <div className="mt-30 ml-10  animate-slide-in-left" ref={homeRef}>
       <div className="flex justify-around gap-10">
@@ -18,18 +17,31 @@ function Home({ homeRef }) {
           </h3>
           <p className=" mt-2 text-[#94A3B8] text-lg max-w-lg text-justify leading-relaxed">
             I build modern, responsive web and mobile applications with Flutter
-            and the MERN stack.
+            and the MERN stack
           </p>
           <div className="mt-4 flex gap-5 ">
-            <button className="hover:bg-[#0EA5E9] bg-[#38BDF8] text-[#0B1120]  text-xs rounded-full p-2 cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 hover:text-white">
+            <button
+              className="hover:bg-[#0EA5E9] bg-[#38BDF8] text-[#0B1120]  text-xs rounded-full p-2 cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 hover:text-white"
+              onClick={() =>
+                projectRef.current?.scrollIntoView({ behavior: "smooth" })
+              }
+            >
               🚀 View Projects
             </button>
-            <button className="text-[#38BDF8] border text-xs border-[#38BDF8] rounded-full p-2 cursor-pointer hover:bg-[#0EA5E9] hover:scale-105 active:scale-95 transition-all duration-300 hover:text-white">
+            <button
+              className="text-[#38BDF8] border text-xs border-[#38BDF8] rounded-full p-2 cursor-pointer hover:bg-[#0EA5E9] hover:scale-105 active:scale-95 transition-all duration-300 hover:text-white
+            "
+              onClick={() =>
+                contactRef.current?.scrollIntoView({ behavior: "smooth" })
+              }
+            >
               ✉️ Contact Me
             </button>
 
             <button className="text-[#38BDF8]  border  text-xs border-[#38BDF8] rounded-full p-2 cursor-pointer hover:bg-[#0EA5E9] hover:scale-105 active:scale-95 transition-all duration-300 hover:text-white">
-              Download CV ↓
+              <a href={Cv} download="Salman_Shahid_CV.pdf">
+                Download CV ↓
+              </a>
             </button>
           </div>
         </div>

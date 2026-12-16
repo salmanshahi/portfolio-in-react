@@ -23,7 +23,11 @@ function App() {
       />
 
       <main className="flex flex-col gap-60 ">
-        <Home homeRef={homeRef} />
+        <Home
+          homeRef={homeRef}
+          projectRef={projectRef}
+          contactRef={contactRef}
+        />
         <About aboutRef={aboutRef} />
         <Skills mySkills={mySkills} />
         <Projects projectRef={projectRef} />
