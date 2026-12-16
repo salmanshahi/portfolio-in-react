@@ -6,3 +6,30 @@ body {
 html {
   scroll-behavior: smooth;
 }
+@theme {
+  --animate-slide-in-left: slide-in-left 0.7s ease-out;
+  @keyframes slide-in-left {
+    0% {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0px);
+    }
+  }
+}
+
+@theme {
+  --animate-slide-full-animation: slide-full 0.8s ease-out;
+  @keyframes slide-full {
+    0% {
+      opacity: 0;
+      transform: translateX(-300px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0px);
+    }
+  }
+}

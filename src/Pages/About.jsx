@@ -9,20 +9,12 @@ function About({ aboutRef }) {
       transition={{ duration: 0.5 }}
       className="mt-10 text-amber-100 text-center flex justify-around items-center"
     >
-      <div className="rounded-full border-8 border-cyan-400 p-2 bg-white">
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          whileHover={{ scale: 1.08 }}
-          transition={{ duration: 0.8 }}
-          className="w-90"
-        >
-          <img
-            className="cursor-pointer w-100 h-100 rounded-full object-cover border border-amber"
-            src="https://i.pinimg.com/1200x/4a/27/95/4a279564a07b9e04d20d3cebd2429f54.jpg"
-            alt="Profile"
-          />
-        </motion.div>
+      <div>
+        <img
+          className="cursor-pointer w-80 h-80 rounded-md border-4 border-white object-cover hover:scale-105 active:scale-95 transition-all duration-700"
+          src="https://i.pinimg.com/1200x/4a/27/95/4a279564a07b9e04d20d3cebd2429f54.jpg"
+          alt="Profile"
+        />
       </div>
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-bold ">About Me</h1>
