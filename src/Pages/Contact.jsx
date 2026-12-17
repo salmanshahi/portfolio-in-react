@@ -1,5 +1,16 @@
 import { motion } from "motion/react";
+import { useState } from "react";
 function Contact({ contactRef }) {
+  const [state, setState] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [error, SetError] = useState("");
+  const [success, SetSuccess] = useState("");
+  const [isInvalid, setIsInvalid] = useState("");
+
   return (
     <motion.div
       ref={contactRef}
@@ -7,25 +18,25 @@ function Contact({ contactRef }) {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
-      className="flex flex-col items-center gap-4 mb-8"
+      className="flex flex-col items-center gap-4 mb-8 "
     >
       <div className="flex items-center gap-4">
-        <hr className="w-20 border-purple-500 mt-2" />
+        <hr className="w-20 border-[#38BDF8] mt-2" />
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className=" text-white bg-purple-600 max-w-50 rounded-full p-1.5"
+          className=" text-white bg-[#0B172A] max-w-50 rounded-full p-1.5"
         >
           <h1>Get In Touch</h1>
         </motion.div>
-        <hr className="w-20 border-purple-500 mt-2" />
+        <hr className="w-20 border-[#38BDF8] mt-2" />
       </div>
       <motion.span
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="text-white"
+        className="text-white tracking-[3px]"
       >
         Have a project in mind? Let's work together!
       </motion.span>
@@ -34,9 +45,9 @@ function Contact({ contactRef }) {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
-          className="border border-purple-600 rounded-xl p-10 flex flex-col min-h-105 gap-4"
+          className="border-4 border-white bg-gray-900 rounded-xl p-10 flex flex-col min-h-90 gap-5"
         >
-          <h1 className="text-xl ">Contact Information</h1>
+          <h1 className="text-xl">Contact Information</h1>
           <span className="text-sm hover:scale-105 cursor-pointer">
             📧
             <span className="ml-2">Salman@example.com</span>
@@ -71,15 +82,57 @@ function Contact({ contactRef }) {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="border border-purple-600 rounded-xl p-10 flex flex-col min-h-105 gap-4 "
+            className="border-4 border-white bg-gray-900 rounded-xl p-10 flex flex-col min-h-105 gap-4  text-white "
           >
-            <form className="flex flex-col gap-3">
+            <form
+              className="flex flex-col gap-5"
+              onSubmit={(e) => {
+                (e.preventDefault(), console.log(state));
+                {
+                  if (state.name === "") {
+                    setIsInvalid("name");
+                    SetError("Invalid Name");
+                    SetSuccess("");
+                  } else if (state.email === "") {
+                    setIsInvalid("email");
+                    SetError("Invalid Email");
+                    SetSuccess("");
+                  } else if (state.subject === "") {
+                    setIsInvalid("subject");
+                    SetError("Invalid Subject");
+                    SetSuccess("");
+                  } else if (state.message === "") {
+                    setIsInvalid("message");
+                    SetError("Invalid message");
+                    SetSuccess("");
+                  } else {
+                    setIsInvalid("");
+                    SetError("");
+                    SetSuccess("Message sent successfully!");
+                    setState({
+                      name: "",
+                      email: "",
+                      subject: "",
+                      message: "",
+                    });
+                  }
+                }
+              }}
+            >
               <label htmlFor="Name">
                 <input
                   type="text"
                   placeholder="Name"
                   id="Name"
-                  className="text-sm w-full border border-purple-600 outline-none rounded-full p-2"
+                  className={`text-sm w-full border-2 text-white  outline-none rounded-full p-2 ${isInvalid === "name" ? "border-red-800" : "border-gray-200"}`}
+                  value={state.name}
+                  onChange={(e) => {
+                    const name = e.target.value;
+                    setState((prev) => ({
+                      ...prev,
+                      name: name,
+                    }));
+                  }}
                 />
               </label>
               <label htmlFor="Email">
@@ -87,7 +140,15 @@ function Contact({ contactRef }) {
                   type="email"
                   placeholder="Email"
                   id="Email"
-                  className="text-sm w-full border border-purple-600 outline-none rounded-full p-2 "
+                  className={`text-sm w-full border-2 border-gray-200 text-white outline-none rounded-full p-2 " ${isInvalid === "email" ? "border-red-800" : "border-gray-200"}`}
+                  value={state.email}
+                  onChange={(e) => {
+                    const updatedEmail = e.target.value;
+                    setState((prev) => ({
+                      ...prev,
+                      email: updatedEmail,
+                    }));
+                  }}
                 />
               </label>
               <label htmlFor="Subject">
@@ -95,19 +156,42 @@ function Contact({ contactRef }) {
                   type="text"
                   placeholder="Subject"
                   id="Subject"
-                  className="text-sm w-full border border-purple-600 outline-none rounded-full p-2"
+                  className={` text-sm w-full border-2 border-gray-200  outline-none rounded-full p-2 ${isInvalid === "subject" ? "border-red-800" : "border-gray-200"}`}
+                  value={state.subject}
+                  onChange={(e) => {
+                    const updatedSubject = e.target.value;
+                    setState((prev) => ({
+                      ...prev,
+                      subject: updatedSubject,
+                    }));
+                  }}
                 />
               </label>
               <textarea
                 name="message"
                 placeholder="Your Message"
-                className="outline-none border border-purple-600 rounded-lg text-sm p-2 w-full"
+                className={` outline-none border-2 border-gray-200  rounded-lg text-sm p-2 w-full ${isInvalid === "message" ? "border-red-800" : "border-gray-200"}`}
+                value={state.message}
+                onChange={(e) => {
+                  const updatedMessage = e.target.value;
+                  setState((prev) => ({
+                    ...prev,
+                    message: updatedMessage,
+                  }));
+                }}
               ></textarea>
+              <p className="text-sm flex justify-center bg-red-600 rounded-2xl">
+                {error}
+              </p>
+              <p className="text-sm flex justify-center bg-green-600 rounded-2xl ">
+                {success}
+              </p>
               <motion.button
+                type="submit"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ duration: 0.8 }}
-                className="text-white text-sm rounded-full bg-purple-600 cursor-pointer w-full p-2  "
+                className="text-white text-sm rounded-full border-2 border-gray-500 cursor-pointer w-full p-2  "
               >
                 Send Message
               </motion.button>
