@@ -31,9 +31,6 @@ function Header({ homeRef, aboutRef, mySkills, projectRef, contactRef }) {
             onClick={() =>
               homeRef.current?.scrollIntoView({ behavior: "smooth" })
             }
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.3 }}
           >
             Home
           </button>
@@ -42,9 +39,6 @@ function Header({ homeRef, aboutRef, mySkills, projectRef, contactRef }) {
             onClick={() =>
               aboutRef.current?.scrollIntoView({ behavior: "smooth" })
             }
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.3 }}
           >
             About
           </button>
@@ -53,9 +47,6 @@ function Header({ homeRef, aboutRef, mySkills, projectRef, contactRef }) {
             onClick={() =>
               mySkills.current?.scrollIntoView({ behavior: "smooth" })
             }
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.3 }}
           >
             Skills
           </button>
@@ -64,9 +55,6 @@ function Header({ homeRef, aboutRef, mySkills, projectRef, contactRef }) {
             onClick={() =>
               projectRef.current?.scrollIntoView({ behavior: "smooth" })
             }
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.3 }}
           >
             Projects
           </button>
@@ -75,9 +63,6 @@ function Header({ homeRef, aboutRef, mySkills, projectRef, contactRef }) {
             onClick={() =>
               contactRef.current?.scrollIntoView({ behavior: "smooth" })
             }
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.3 }}
           >
             Contact
           </button>

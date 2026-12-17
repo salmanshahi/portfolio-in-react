@@ -24,7 +24,7 @@ function Projects({ projectRef }) {
           </p>
           <div className=" flex justify-center gap-6 mb-10">
             <a
-              className="underline text-white  rounded-3xl cursor-pointer "
+              className="underline text-white  rounded-3xl cursor-pointer  animate-pulse"
               href="https://github.com/salmanshahi"
             >
               <span className="flex gap-2 text-xs w-20 mb-10">
@@ -56,10 +56,10 @@ function Projects({ projectRef }) {
           </p>
           <div className="flex justify-center gap-6">
             <a
-              className=" underline  text-white rounded-3xl cursor-pointer "
+              className=" underline  text-white rounded-3xl cursor-pointer animate-bounce"
               href="https://github.com/salmanshahi"
             >
-              <span className="flex gap-2 text-xs mt-4">
+              <span className="flex gap-2 text-xs mt-4 ">
                 <svg
                   viewBox="0 0 24 24"
                   width="15"
@@ -88,7 +88,7 @@ function Projects({ projectRef }) {
           </p>
           <div className="flex justify-center gap-8">
             <a
-              className="underline  text-white rounded-3xl cursor-pointer"
+              className="underline  text-white rounded-3xl cursor-pointer animate-pulse"
               href="https://github.com/salmanshahi"
             >
               <span className="flex gap-2 text-xs ">

@@ -1,8 +1,24 @@
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
+import { useRef } from "react";
+
+gsap.registerPlugin(useGSAP, SplitText);
 function About({ aboutRef }) {
+  const aboutMeRef = useRef(null);
+
+  useGSAP(() => {
+    const myText = SplitText.create(aboutMeRef.current, { type: "chars" });
+    gsap.to(myText, {
+      opacity: 0,
+      y: 50,
+    });
+  });
+
   return (
     <div
       ref={aboutRef}
-      className="mt-10 text-amber-100 text-center flex justify-around items-center animate-slide-down transition-all duration-700"
+      className="mt-10 text-amber-100 text-center flex justify-around items-center my-scroll"
     >
       <div>
         <img
@@ -12,7 +28,9 @@ function About({ aboutRef }) {
         />
       </div>
       <div className="flex flex-col gap-4">
-        <h1 className="text-3xl font-bold ">About Me</h1>
+        <h1 className="text-3xl font-bold " ref={aboutMeRef}>
+          About Me
+        </h1>
         <span className="text-purple-600 text-md">Get to know me better</span>
         <p className="text-md text-gray-400 w-150 ml-10 px-4 text-justify leading-relaxed">
           I'm a passionate Flutter & Full Stack Developer who loves turning

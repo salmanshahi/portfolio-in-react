@@ -28,7 +28,7 @@ function Contact({ contactRef }) {
           transition={{ duration: 0.8 }}
           className=" text-white bg-[#0B172A] max-w-50 rounded-full p-1.5"
         >
-          <h1>Get In Touch</h1>
+          <h1 className="animate-bounce">Get In Touch</h1>
         </motion.div>
         <hr className="w-20 border-[#38BDF8] mt-2" />
       </div>
@@ -186,15 +186,12 @@ function Contact({ contactRef }) {
               <p className="text-sm flex justify-center bg-green-600 rounded-2xl ">
                 {success}
               </p>
-              <motion.button
+              <button
                 type="submit"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ duration: 0.8 }}
-                className="text-white text-sm rounded-full border-2 border-gray-500 cursor-pointer w-full p-2  "
+                className="text-white text-sm rounded-full border-2  border-gray-500 cursor-pointer w-full p-2 animate-bounce transition-all duration-700 hover:bg-gray-800"
               >
                 Send Message
-              </motion.button>
+              </button>
             </form>
           </motion.div>
         </div>

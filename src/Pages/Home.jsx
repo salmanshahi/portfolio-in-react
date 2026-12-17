@@ -1,5 +1,21 @@
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import Cv from "../assets/salman_shahid_resume.pdf";
+gsap.registerPlugin(ScrambleTextPlugin);
+
 function Home({ homeRef, projectRef, contactRef }) {
+  useGSAP(() => {
+    gsap.to(textRef.current, {
+      scrambleText: "Salman Shahid",
+      ease: "Power2.out",
+    });
+  });
+
+  const textRef = useRef(null);
+  const buttonRef = useRef(null);
+
   return (
     <div className="mt-30 ml-10  animate-slide-in-left" ref={homeRef}>
       <div className="flex justify-around gap-10">
@@ -8,8 +24,11 @@ function Home({ homeRef, projectRef, contactRef }) {
           <span className="bg-[#38BDF8] text-[#0B1120] text-sm font-medium  rounded-full p-2  inline-block animate-slide-full-animation">
             👋 Hello, I'm
           </span>
-          <h2 className="mt-6 mb-6 flex gap-4 text-5xl text-[#F8FAFC] font-bold ">
-            Salman<span className="text-[#38BDF8] font-bold">Shahid</span>
+          <h2
+            ref={textRef}
+            className="mt-6 mb-6 flex gap-4 text-5xl text-[#F8FAFC] font-bold "
+          >
+            Salman Shahid
           </h2>
           <h3 className=" mt-2 text-2xl text-[#94A3B8]">
             Flutter &{" "}
@@ -22,6 +41,7 @@ function Home({ homeRef, projectRef, contactRef }) {
           <div className="mt-4 flex gap-5 ">
             <button
               className="hover:bg-[#0EA5E9] bg-[#38BDF8] text-[#0B1120]  text-xs rounded-full p-2 cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 hover:text-white"
+              ref={buttonRef}
               onClick={() =>
                 projectRef.current?.scrollIntoView({ behavior: "smooth" })
               }
