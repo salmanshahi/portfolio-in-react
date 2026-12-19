@@ -1,16 +1,44 @@
+import { useRef } from "react";
+
 import apexImage from "../images/Screenshot 2026-12-14 095801.png";
 import emotionApp from "../images/emotion.jpeg";
 import pos from "../images/pos.jpeg";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+gsap.registerPlugin(ScrollTrigger);
 function Projects({ projectRef }) {
+  const spanref = useRef(null);
+
+  useGSAP(() => {
+    gsap.fromTo(
+      ".project-card",
+      {
+        opacity: 0,
+        x: -100,
+      },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 1,
+        stagger: 0.3,
+        scrollTrigger: {
+          trigger: projectRef.current,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      },
+    );
+  });
   return (
     <div
       ref={projectRef}
-      className="text-white flex flex-col text-center gap-8 mt-4"
+      className="rounded-2xl text-white flex flex-col text-center gap-8 mt-4"
     >
       <h1 className="text-3xl ">My Projects</h1>
       <span className="text-purple-600">Some things I've built</span>
       <div className="text-[#A855F7] grid grid-cols-3 gap-10 max-w-5xl mx-auto rounded-lg ">
-        <div className="bg-[#09090F] rounded-2xl  border-[gray]   overflow-hidden w-[320px] h-88 border-4 ">
+        <div className="project-card bg-[#09090F] rounded-2xl  border-[gray]   overflow-hidden w-[320px] h-88 border-4 ">
           <img
             src={apexImage}
             alt="ApexMotors"
@@ -22,16 +50,20 @@ function Projects({ projectRef }) {
             allows users to explore different cars, browse brands, and search
             vehicles based on their preferences.
           </p>
-          <div className=" flex justify-center gap-6 mb-10">
+          <div className="flex justify-center gap-6 mb-10">
             <a
-              className="underline text-white  rounded-3xl cursor-pointer  animate-pulse"
+              className="group text-white  rounded-3xl cursor-pointer  animate-pulse"
               href="https://github.com/salmanshahi"
             >
-              <span className="flex gap-2 text-xs w-20 mb-10">
+              <span className=" relative flex gap-2 text-xs w-20 mb-10">
+                <span
+                  className=" group-hover:w-full transition-all duration-500 absolute left-0 -bottom-1 h-0.5 bg-[#A855F7] w-0"
+                  ref={spanref}
+                ></span>
                 <svg
                   viewBox="0 0 24 24"
-                  width="15"
-                  height="15"
+                  width="12"
+                  height="12"
                   fill="currentColor"
                   className="mt-0.5"
                 >
@@ -42,7 +74,7 @@ function Projects({ projectRef }) {
             </a>
           </div>
         </div>
-        <div className="bg-[#09090F]  border-gray-400 border-4 rounded-2xl overflow-hidden w-[320px] h-88">
+        <div className=" project-card bg-[#09090F] border-gray-400 border-4 rounded-2xl overflow-hidden w-[320px] h-88 ">
           <img
             src={emotionApp}
             alt="EmotionApp"
@@ -56,14 +88,18 @@ function Projects({ projectRef }) {
           </p>
           <div className="flex justify-center gap-6">
             <a
-              className=" underline  text-white rounded-3xl cursor-pointer animate-bounce"
+              className="group text-white rounded-3xl cursor-pointer"
               href="https://github.com/salmanshahi"
             >
-              <span className="flex gap-2 text-xs mt-4 ">
+              <span className=" relative flex gap-2 text-xs mt-4 ">
+                <span
+                  className=" group-hover:w-full transition-all duration-600 absolute left-0 -bottom-1 h-0.5 bg-[#A855F7] w-0"
+                  ref={spanref}
+                ></span>
                 <svg
                   viewBox="0 0 24 24"
-                  width="15"
-                  height="15"
+                  width="12"
+                  height="12"
                   fill="currentColor"
                   className="mt-0.5"
                 >
@@ -74,7 +110,7 @@ function Projects({ projectRef }) {
             </a>
           </div>
         </div>
-        <div className="bg-[#09090F]  border-gray-400 border-4 rounded-2xl overflow-hidden w-[320px] h-88">
+        <div className="project-card bg-[#09090F] border-gray-400 border-4 rounded-2xl overflow-hidden w-[320px] h-88">
           <img
             src={pos}
             alt="POS System"
@@ -88,14 +124,18 @@ function Projects({ projectRef }) {
           </p>
           <div className="flex justify-center gap-8">
             <a
-              className="underline  text-white rounded-3xl cursor-pointer animate-pulse"
+              className=" group  text-white rounded-3xl cursor-pointer animate-pulse"
               href="https://github.com/salmanshahi"
             >
-              <span className="flex gap-2 text-xs ">
+              <span className="relative flex gap-2 text-xs">
+                <span
+                  ref={spanref}
+                  className=" group-hover:w-full transition-all duration-600 absolute left-0 -bottom-1 h-0.5 bg-[#A855F7] w-0"
+                ></span>
                 <svg
                   viewBox="0 0 24 24"
-                  width="15"
-                  height="15"
+                  width="12"
+                  height="12"
                   fill="currentColor"
                   className="mt-0.5"
                 >

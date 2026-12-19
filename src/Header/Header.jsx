@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useRef } from "react";
 
 function Header({ homeRef, aboutRef, mySkills, projectRef, contactRef }) {
   return (
